@@ -15,7 +15,7 @@
 
 ### `01` About
 
-Final-year **Control & Automation Engineering** student at **HUST**, now an **R&D Intern at VinRobotics**, quantizing and benchmarking robot Vision-Language-Action models on edge GPUs. I also build AI agents and automation that ship: a Zalo chatbot in production, MCP tools for Revit, legal-document drafting. **AI20K Level 3** (VinUniversity). Hanoi, Vietnam.
+Final-year **Control & Automation Engineering** student at **HUST**, former **R&D Intern at VinRobotics** (10–12/2026), where I quantized and benchmarked robot Vision-Language-Action models on edge GPUs. I also build AI agents and automation that ship: a Zalo chatbot in production, MCP tools for Revit, legal-document drafting. **AI20K Level 3** (VinUniversity). Hanoi, Vietnam.
 
 ### `02` Case study: robot VLA models on a 4 GB GPU
 
@@ -35,9 +35,9 @@ NVIDIA Quadro T2000 (4 GB, Turing sm_75, no tensor cores). Every result is backe
 | Project | Stack | What it does |
 |:--|:--|:--|
 | [**vla.cpp · CUDA benchmark**](https://github.com/tuanank2112-crypto/vla.cpp) | C++ · CUDA | Robot VLA inference on a 4 GB Turing GPU; upstream PR #82 merged |
-| [**Ohamar · Zalo AI customer care**](https://github.com/tuanank2112-crypto/ohamar) | Vue · n8n · Gemini | In production at Vicamed: answers customers, event sign-up, QR check-in, staff takeover |
+| **Ohamar · Zalo AI customer care** <sub>(client project, private)</sub> | Vue · n8n · Gemini | In production at Vicamed: answers customers, event sign-up, QR check-in, staff takeover |
 | [**Revit AI Native & Plan2BIM**](https://github.com/tuanank2112-crypto/revit-ai-native) | C# · TypeScript · MCP | Natural-language control of Revit with preview and undo; DXF/DWG → BIM. 73/73 tests |
-| [**MST Automation Tool**](https://github.com/tuanank2112-crypto/tra-mst-automation-tool) | Chrome Ext · Apps Script | Bulk tax-ID lookup from Excel: a full morning → ~5 minutes |
+| **MST Automation Tool** <sub>(client project, private)</sub> | Chrome Ext · Apps Script | Bulk tax-ID lookup from Excel: a full morning → ~5 minutes |
 | [**Docorum**](https://github.com/tuanank2112-crypto/docorum) | Python · RAG | Q&A over Vietnamese legal and administrative PDFs with page citations |
 | **AI Legal-Document Assistant** <sub>(freelance, private)</sub> | Python · React · FTS5 | Drafts and checks documents against Decree 30/2020. 6,000+ tests |
 
