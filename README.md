@@ -26,16 +26,27 @@
 - ⚙️ I build AI agents and automation that are **tested and work end to end**, from a 4 GB GPU to a Zalo chatbot in production
 - 📍 Hanoi, Vietnam
 
-### ⚡ Edge AI benchmark: VLA models on NVIDIA Quadro T2000 (4 GB VRAM)
+### ⚡ Case studies: robot VLA models on a 4 GB GPU
 
-Measured on the `t2000-cuda-benchmark` branch, merged upstream in [VinRobotics/vla.cpp PR #82](https://github.com/VinRobotics/vla.cpp/pull/82).
+All work on an **NVIDIA Quadro T2000** (4 GB, Turing sm_75, no tensor cores). Every number below links to logs, videos or hashes.
 
-| Model | Latency (ms/step) | Peak VRAM (of 4 GB) | Status |
-|:--|--:|--:|:--|
-| **GR00T N1.7** | 302.5 | 2.89 GB (72%) | 🟦 Optimized on T2000 |
-| **GR00T N1.5** | 630.0 | 2.49 GB (62%) | 🟪 Verified on T2000 |
-| **SmolVLA** | 535.0 | 2.02 GB (51%) | 🟪 Verified on T2000 |
-| **ACT / Octo-Small** | 24.6 – 48.7 | < 1.00 GB (<25%) | 🟩 Real-time edge |
+**01 · GR00T on 4 GB: from unusable to 0.30 s per prediction**: GR00T N1.7 (4.7 GB) did not error out, but it took 12.5 s per prediction because the part that didn't fit in VRAM was silently moved to system RAM. Three changes together fixed it: selective block-wise **Q8_0** quantization (vision kept at full precision after it drifted 3× more), the right kernels for a GPU without tensor cores, and removing wasted work. Every speedup passed a two-tier quality gate: numeric drift vs. the original, then **30 paired LIBERO robot scenarios**.
+
+| Version | Per prediction | VRAM | Robot success |
+|:--|--:|--:|--:|
+| GR00T N1.5 original (F16) | 4.3 s | 3.6 GB | 27/30 |
+| **GR00T N1.5 optimized** | **0.63 s** (6.8×) | **2.5 GB** | **28/30** |
+| GR00T N1.7 original | 12.5 s | spills into RAM | not usable |
+| **GR00T N1.7 optimized** | **0.30 s** (~41×) | **2.9 GB** | **30/30** |
+
+**02 · Root cause: 8 of 9 models now run at default settings**: every model failed at defaults, and the error message hid the cause. The real cause was fused kernels built only for `sm_80`. A Turing patch now uses the existing fallback; all 9 checkpoints match their Hugging Face SHA-256. Merged upstream: [VinRobotics/vla.cpp PR #82](https://github.com/VinRobotics/vla.cpp/pull/82) · [T2000 report](https://github.com/VinRobotics/vla.cpp/blob/main/docs/benchmark/t2000.md).
+
+**03 · SmolVLA robot evaluation: 173/200 episodes (86.5%)**: 10 LIBERO-Object tasks × 20 episodes, FP16, 200 H.264 videos validated with ffprobe; mean 544.1 ms/predict. [Report](https://github.com/tuanank2112-crypto/modelopt101/blob/main/robot-results/BAO_CAO_KIEM_THU_ROBOT.md) · [all 200 videos](https://github.com/tuanank2112-crypto/modelopt101/blob/main/robot-results/DANH_SACH_VIDEO_GPU.md).
+
+**04 · [ModelOpt101](https://github.com/tuanank2112-crypto/modelopt101): five optimization techniques, implemented and measured**: INT8 quantization (3.9× smaller, accuracy unchanged) · distillation (79× fewer parameters, +0.13% from KD) · structured pruning (3.9× smaller, 1.4× faster) · NAS (1.7× smaller, 1.5× faster) · a hand-written Triton GEMM kernel.
+
+> **Lessons I apply:** "it runs" ≠ "it's usable" · every speedup needs a quality check · no conclusion without evidence.
+> [Weekly report with the full decision log →](https://github.com/tuanank2112-crypto/modelopt101/blob/main/WEEKLY_REPORT_03-07_11.md)
 
 ### 🚀 Featured projects
 
