@@ -43,7 +43,7 @@ All work on an **NVIDIA Quadro T2000** (4 GB, Turing sm_75, no tensor cores). Ev
 
 **03 · SmolVLA robot evaluation: 173/200 episodes (86.5%)**: 10 LIBERO-Object tasks × 20 episodes, FP16, 200 H.264 videos validated with ffprobe; mean 544.1 ms/predict. [Report](https://github.com/tuanank2112-crypto/modelopt101/blob/main/robot-results/BAO_CAO_KIEM_THU_ROBOT.md) · [all 200 videos](https://github.com/tuanank2112-crypto/modelopt101/blob/main/robot-results/DANH_SACH_VIDEO_GPU.md).
 
-**04 · [ModelOpt101](https://github.com/tuanank2112-crypto/modelopt101): five optimization techniques, implemented and measured**: INT8 quantization (3.9× smaller, accuracy unchanged) · distillation (79× fewer parameters, +0.13% from KD) · structured pruning (3.9× smaller, 1.4× faster) · NAS (1.7× smaller, 1.5× faster) · a hand-written Triton GEMM kernel.
+**04 · [ModelOpt101](https://github.com/tuanank2112-crypto/modelopt101): five optimization techniques, implemented and measured**: INT8 quantization (3.9× smaller, accuracy unchanged at 99.71%, weight error −57.9% with per-channel) · distillation (79× fewer parameters, +0.13% from KD) · structured pruning (3.9× smaller, 1.4× faster) · NAS (1.7× smaller, 1.5× faster) · a hand-written Triton GEMM kernel (1.64× faster than `torch.matmul` on the T2000, same result).
 
 > **Lessons I apply:** "it runs" ≠ "it's usable" · every speedup needs a quality check · no conclusion without evidence.
 > [Weekly report with the full decision log →](https://github.com/tuanank2112-crypto/modelopt101/blob/main/WEEKLY_REPORT_03-07_11.md)
